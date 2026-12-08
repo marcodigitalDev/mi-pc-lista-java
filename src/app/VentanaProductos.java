@@ -136,6 +136,8 @@ public class VentanaProductos extends JDialog implements ActionListener, ListSel
 		tblLaptops.getColumn("Pantalla").setPreferredWidth(70);
 		tblLaptops.getColumn("Sistema").setPreferredWidth(120);
 		tblLaptops.getColumn("Precio S/.").setPreferredWidth(80);
+		tblLaptops.getColumn("Descuento").setPreferredWidth(75);
+		tblLaptops.getColumn("Precio final S/.").setPreferredWidth(100);
 		tblLaptops.getColumn("Stock").setPreferredWidth(50);
 		tblLaptops.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 		tblLaptops.getTableHeader().setReorderingAllowed(false);
@@ -475,7 +477,7 @@ public class VentanaProductos extends JDialog implements ActionListener, ListSel
 		txtPantalla.setText(tienda.getDatoLaptop(fila, 6));
 		txtSistema.setText(tienda.getDatoLaptop(fila, 7));
 		txtPrecio.setText(tienda.getDatoLaptop(fila, 8));
-		txtStock.setText(tienda.getDatoLaptop(fila, 9));
+		txtStock.setText(tienda.getDatoLaptop(fila, 11));
 		habilitarBotones(true);
 	}
 
