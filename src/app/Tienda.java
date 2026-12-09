@@ -25,6 +25,8 @@ public class Tienda {
 		modeloLaptops.addColumn("Pantalla");
 		modeloLaptops.addColumn("Sistema");
 		modeloLaptops.addColumn("Precio S/.");
+		modeloLaptops.addColumn("Descuento");
+		modeloLaptops.addColumn("Precio final S/.");
 		modeloLaptops.addColumn("Stock");
 
 		modeloVentas = new DefaultTableModel();
@@ -46,8 +48,37 @@ public class Tienda {
 				"15.6\"", "Windows 11", 1899.50, 3);
 		registrarLaptop("Dell", "Latitude 3440", "Intel Core i5", "16 GB", "512 GB SSD",
 				"14\"", "Windows 11 Pro", 3299.00, 4);
+		
 	}
+	// Calcula el porcentaje de descuento según el precio de la laptop
+	public int calcularDescuento(double precio) {
 
+	    if (precio <= 2000) {
+	        return 10;
+	    }
+	    else if (precio <= 3000) {
+	        return 15;
+	    }
+	    else {
+	        return 20;
+	    }
+	}
+	//Calcula el precio final de la laptop
+	// después de aplicar el descuento correspondiente.
+
+	public double calcularPrecioFinal(double precio) {
+
+	    double descuento;
+	    double precioFinal;
+
+	    descuento = calcularDescuento(precio);
+
+	    precioFinal = precio - (precio * descuento / 100);
+
+	    return Math.round(precioFinal * 100) / 100.0;
+	}
+	
+	
 	public DefaultTableModel getModeloLaptops() {
 		return modeloLaptops;
 	}
@@ -60,7 +91,7 @@ public class Tienda {
 			String pan, String sis, double pre, int sto) {
 		numeroLaptop++;
 		modeloLaptops.addRow(new Object[] { String.format("L%03d", numeroLaptop),
-				mar, mod, pro, ram, alm, pan, sis, formatear(pre), sto });
+				mar, mod, pro, ram, alm, pan, sis, formatear(pre), calcularDescuento(pre) + "%", formatear(calcularPrecioFinal(pre)), sto });
 	}
 
 	// El código no cambia al actualizar
@@ -74,7 +105,9 @@ public class Tienda {
 		modeloLaptops.setValueAt(pan, fila, 6);
 		modeloLaptops.setValueAt(sis, fila, 7);
 		modeloLaptops.setValueAt(formatear(pre), fila, 8);
-		modeloLaptops.setValueAt(sto, fila, 9);
+		modeloLaptops.setValueAt(calcularDescuento(pre) + "%", fila, 9);
+		modeloLaptops.setValueAt(formatear(calcularPrecioFinal(pre)), fila, 10);
+		modeloLaptops.setValueAt(sto, fila, 11);
 	}
 
 	// Las ventas realizadas se conservan
@@ -91,7 +124,7 @@ public class Tienda {
 	}
 
 	public int getStock(int fila) {
-		return Integer.parseInt(getDatoLaptop(fila, 9));
+		return Integer.parseInt(getDatoLaptop(fila, 11));
 	}
 
 	public double calcularImporte(int can, double pre) {
@@ -101,14 +134,14 @@ public class Tienda {
 	// La venta guarda una copia del producto y del precio del momento
 	public void registrarVenta(int fila, String nom, String ape, String emp, int can) {
 		double precio, importe;
-		precio = getPrecio(fila);
+		precio = calcularPrecioFinal(getPrecio(fila));
 		importe = calcularImporte(can, precio);
 		numeroVenta++;
 		modeloVentas.addRow(new Object[] { String.format("V%03d", numeroVenta),
 				getDatoLaptop(fila, 0),
 				getDatoLaptop(fila, 1) + " " + getDatoLaptop(fila, 2),
 				nom, ape, emp, can, formatear(precio), formatear(importe) });
-		modeloLaptops.setValueAt(getStock(fila) - can, fila, 9);
+		modeloLaptops.setValueAt(getStock(fila) - can, fila, 11);
 	}
 
 	// Si la laptop ya no existe en el catálogo, no hay stock que devolver
@@ -119,7 +152,7 @@ public class Tienda {
 		cantidad = Integer.parseInt(modeloVentas.getValueAt(fila, 6).toString());
 		filaLaptop = buscarFila(modeloLaptops, codigo);
 		if (filaLaptop != -1) {
-			modeloLaptops.setValueAt(getStock(filaLaptop) + cantidad, filaLaptop, 9);
+			modeloLaptops.setValueAt(getStock(filaLaptop) + cantidad, filaLaptop, 11);
 		}
 		modeloVentas.removeRow(fila);
 	}
