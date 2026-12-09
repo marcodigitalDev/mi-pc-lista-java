@@ -36,9 +36,9 @@ public class Tienda {
 		modeloVentas.addColumn("N° venta");
 		modeloVentas.addColumn("Código");
 		modeloVentas.addColumn("Producto");
-		modeloVentas.addColumn("Nombre");
-		modeloVentas.addColumn("Apellido");
-		modeloVentas.addColumn("Empresa");
+		modeloVentas.addColumn("Cód. cliente");
+		modeloVentas.addColumn("Cliente");
+		modeloVentas.addColumn("DNI / RUC");
 		modeloVentas.addColumn("Cantidad");
 		modeloVentas.addColumn("Precio unit. S/.");
 		modeloVentas.addColumn("Importe total S/.");
@@ -61,7 +61,11 @@ public class Tienda {
 				"15.6\"", "Windows 11", 1899.50, 3);
 		registrarLaptop("Dell", "Latitude 3440", "Intel Core i5", "16 GB", "512 GB SSD",
 				"14\"", "Windows 11 Pro", 3299.00, 4);
-		
+
+		registrarCliente("Persona natural", "Rosa Quispe Mamani", "45678912", "",
+				"987654321", "rquispe@correo.pe", "Av. Arequipa 1450, Lima");
+		registrarCliente("Empresa", "Soluciones Andinas SAC", "20512345678", "Jorge Salas",
+				"014567890", "compras@solandinas.pe", "Jr. Huallaga 320, Lima");
 	}
 	// Calcula el porcentaje de descuento según el precio de la laptop
 	public int calcularDescuento(double precio) {
@@ -211,8 +215,14 @@ public class Tienda {
 		return can * pre;
 	}
 
-	// La venta guarda una copia del producto y del precio del momento
-	public void registrarVenta(int fila, String nom, String ape, String emp, int can) {
+	// Clientes: Texto con el que se muestra el cliente en la ventana de ventas
+	public String describirCliente(int fila) {
+		return getDatoCliente(fila, 0) + " - " + getDatoCliente(fila, 2)
+				+ " (" + getDatoCliente(fila, 3) + ")";
+	}
+
+	// La venta guarda una copia del producto, del cliente y del precio del momento
+	public void registrarVenta(int fila, int filaCliente, int can) {
 		double precio, importe;
 		precio = calcularPrecioFinal(getPrecio(fila));
 		importe = calcularImporte(can, precio);
@@ -220,7 +230,8 @@ public class Tienda {
 		modeloVentas.addRow(new Object[] { String.format("V%03d", numeroVenta),
 				getDatoLaptop(fila, 0),
 				getDatoLaptop(fila, 1) + " " + getDatoLaptop(fila, 2),
-				nom, ape, emp, can, formatear(precio), formatear(importe) });
+				getDatoCliente(filaCliente, 0), getDatoCliente(filaCliente, 2),
+				getDatoCliente(filaCliente, 3), can, formatear(precio), formatear(importe) });
 		modeloLaptops.setValueAt(getStock(fila) - can, fila, 11);
 	}
 

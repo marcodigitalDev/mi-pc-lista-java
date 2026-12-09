@@ -6,6 +6,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
+import javax.swing.JComboBox;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -24,12 +25,8 @@ public class VentanaVentas extends JDialog implements ActionListener {
 	private JLabel lblLaptops;
 	private JScrollPane scpLaptops;
 	private JTable tblLaptops;
-	private JLabel lblNombre;
-	private JTextField txtNombre;
-	private JLabel lblApellido;
-	private JTextField txtApellido;
-	private JLabel lblEmpresa;
-	private JTextField txtEmpresa;
+	private JLabel lblCliente;
+	private JComboBox<String> cboCliente;
 	private JLabel lblCantidad;
 	private JTextField txtCantidad;
 	private JLabel lblVentas;
@@ -69,7 +66,7 @@ public class VentanaVentas extends JDialog implements ActionListener {
 		pnlLinea.setBounds(0, 54, 936, 3);
 		getContentPane().add(pnlLinea);
 
-		lblLaptops = new JLabel("1. Seleccione la laptop e ingrese los datos de la venta (empresa es opcional)");
+		lblLaptops = new JLabel("1. Seleccione la laptop, el cliente y la cantidad");
 		lblLaptops.setFont(new Font("SansSerif", Font.BOLD, 13));
 		lblLaptops.setBounds(15, 68, 700, 18);
 		getContentPane().add(lblLaptops);
@@ -103,32 +100,18 @@ public class VentanaVentas extends JDialog implements ActionListener {
 		tblLaptops.setDefaultEditor(Object.class, null);
 		scpLaptops.setViewportView(tblLaptops);
 
-		lblNombre = new JLabel("Nombre");
-		lblNombre.setBounds(15, 258, 60, 16);
-		getContentPane().add(lblNombre);
+		lblCliente = new JLabel("Cliente");
+		lblCliente.setBounds(15, 258, 60, 16);
+		getContentPane().add(lblCliente);
 
-		txtNombre = new JTextField();
-		txtNombre.setBounds(75, 254, 120, 25);
-		getContentPane().add(txtNombre);
-		txtNombre.setColumns(10);
-
-		lblApellido = new JLabel("Apellido");
-		lblApellido.setBounds(207, 258, 60, 16);
-		getContentPane().add(lblApellido);
-
-		txtApellido = new JTextField();
-		txtApellido.setBounds(267, 254, 120, 25);
-		getContentPane().add(txtApellido);
-		txtApellido.setColumns(10);
-
-		lblEmpresa = new JLabel("Empresa");
-		lblEmpresa.setBounds(399, 258, 60, 16);
-		getContentPane().add(lblEmpresa);
-
-		txtEmpresa = new JTextField();
-		txtEmpresa.setBounds(459, 254, 120, 25);
-		getContentPane().add(txtEmpresa);
-		txtEmpresa.setColumns(10);
+		// El índice de cada opción coincide con la fila del cliente en Tienda
+		cboCliente = new JComboBox<String>();
+		for (int i = 0; i < tienda.getModeloClientes().getRowCount(); i++) {
+			cboCliente.addItem(tienda.describirCliente(i));
+		}
+		cboCliente.setSelectedIndex(-1);
+		cboCliente.setBounds(75, 254, 504, 25);
+		getContentPane().add(cboCliente);
 
 		lblCantidad = new JLabel("Cantidad");
 		lblCantidad.setBounds(591, 258, 65, 16);
@@ -164,9 +147,9 @@ public class VentanaVentas extends JDialog implements ActionListener {
 		tblVentas.getColumn("N° venta").setPreferredWidth(60);
 		tblVentas.getColumn("Código").setPreferredWidth(55);
 		tblVentas.getColumn("Producto").setPreferredWidth(155);
-		tblVentas.getColumn("Nombre").setPreferredWidth(95);
-		tblVentas.getColumn("Apellido").setPreferredWidth(95);
-		tblVentas.getColumn("Empresa").setPreferredWidth(110);
+		tblVentas.getColumn("Cód. cliente").setPreferredWidth(80);
+		tblVentas.getColumn("Cliente").setPreferredWidth(140);
+		tblVentas.getColumn("DNI / RUC").setPreferredWidth(90);
 		tblVentas.getColumn("Cantidad").setPreferredWidth(65);
 		tblVentas.getColumn("Precio unit. S/.").setPreferredWidth(110);
 		tblVentas.getColumn("Importe total S/.").setPreferredWidth(120);
@@ -211,20 +194,20 @@ public class VentanaVentas extends JDialog implements ActionListener {
 	}
 
 	protected void actionPerformedBtnVender(ActionEvent arg0) {
-		int fila, cantidad;
-		String nombre, apellido, empresa;
+		int fila, filaCliente, cantidad;
 
 		fila = tblLaptops.getSelectedRow();
-		nombre = getTexto(txtNombre);
-		apellido = getTexto(txtApellido);
-		empresa = getTexto(txtEmpresa);
+		filaCliente = cboCliente.getSelectedIndex();
 		cantidad = getCantidad();
 
 		if (fila == -1) {
 			mensaje("Seleccione una laptop de la tabla");
 		}
-		else if (nombre.equals("") || apellido.equals("")) {
-			mensaje("Ingrese el nombre y el apellido");
+		else if (cboCliente.getItemCount() == 0) {
+			mensaje("No hay clientes registrados. Regístrelos en la ventana Clientes");
+		}
+		else if (filaCliente == -1) {
+			mensaje("Seleccione un cliente");
 		}
 		else if (cantidad < 1) {
 			mensaje("La cantidad debe ser un número entero desde 1");
@@ -233,10 +216,8 @@ public class VentanaVentas extends JDialog implements ActionListener {
 			mensaje("Stock insuficiente. Unidades disponibles: " + tienda.getStock(fila));
 		}
 		else {
-			tienda.registrarVenta(fila, nombre, apellido, empresa, cantidad);
-			txtNombre.setText("");
-			txtApellido.setText("");
-			txtEmpresa.setText("");
+			tienda.registrarVenta(fila, filaCliente, cantidad);
+			cboCliente.setSelectedIndex(-1);
 			txtCantidad.setText("");
 			seleccionar(tblVentas.getRowCount() - 1);
 		}
