@@ -94,6 +94,8 @@ public class VentanaClientes extends JDialog implements ActionListener {
 
         tblClientes = new JTable();
         tblClientes.setModel(tienda.getModeloClientes());
+        // Las celdas no se editan directamente en la tabla
+        tblClientes.setDefaultEditor(Object.class, null);
         scpClientes.setViewportView(tblClientes);
 
         ordenador = new TableRowSorter<DefaultTableModel>(
@@ -187,10 +189,6 @@ public class VentanaClientes extends JDialog implements ActionListener {
         btnEliminar.setBounds(442, 511, 125, 32);
         getContentPane().add(btnEliminar);
         btnEliminar.setIcon(new ImageIcon("src/imagenes/eliminar.png"));
-        
-        lblLogo = new JLabel("");
-        lblLogo.setBounds(776, 5, 126, 44);
-        getContentPane().add(lblLogo);
 
         // Eventos de los botones
         btnConsultar.addActionListener(this);
@@ -263,7 +261,30 @@ public class VentanaClientes extends JDialog implements ActionListener {
             return false;
         }
 
+        String documento = txtDocumento.getText().trim();
+        boolean esEmpresa = "Empresa".equals(cboTipoCliente.getSelectedItem());
+
+        if (esEmpresa && !documento.matches("\\d{11}")) {
+            advertir("El RUC debe tener 11 dígitos.");
+            return false;
+        }
+
+        if (!esEmpresa && !documento.matches("\\d{8}")) {
+            advertir("El DNI debe tener 8 dígitos.");
+            return false;
+        }
+
+        if (tienda.existeDocumentoCliente(documento, filaSeleccionada)) {
+            advertir("Ya existe un cliente con el DNI/RUC " + documento + ".");
+            return false;
+        }
+
         return true;
+    }
+
+    private void advertir(String texto) {
+        JOptionPane.showMessageDialog(this, texto, "Datos no válidos",
+                JOptionPane.WARNING_MESSAGE);
     }
 
     @Override
@@ -279,9 +300,12 @@ public class VentanaClientes extends JDialog implements ActionListener {
             if (busqueda.isEmpty()) {
                 ordenador.setRowFilter(null);
             } else {
-                ordenador.setRowFilter(RowFilter.regexFilter(
-                        "(?i)" + java.util.regex.Pattern.quote(busqueda),
-                        0, 2, 3));
+                ordenador.setRowFilter(new RowFilter<DefaultTableModel, Integer>() {
+                    @Override
+                    public boolean include(Entry<? extends DefaultTableModel, ? extends Integer> fila) {
+                        return tienda.coincideBusquedaCliente(fila.getIdentifier(), busqueda);
+                    }
+                });
             }
         }
 

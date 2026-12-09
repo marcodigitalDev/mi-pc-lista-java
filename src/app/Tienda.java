@@ -153,6 +153,17 @@ public class Tienda {
 	            || nombre.contains(busqueda)
 	            || documento.contains(busqueda);
 	}
+
+	// Clientes: Comprueba si el DNI/RUC ya está registrado en otro cliente.
+	// filaExcluida es la fila que se está actualizando (-1 al registrar).
+	public boolean existeDocumentoCliente(String documento, int filaExcluida) {
+	    for (int i = 0; i < modeloClientes.getRowCount(); i++) {
+	        if (i != filaExcluida && getDatoCliente(i, 3).equals(documento.trim())) {
+	            return true;
+	        }
+	    }
+	    return false;
+	}
 	
 	//Laptop: Registro
 
