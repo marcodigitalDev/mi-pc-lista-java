@@ -1,4 +1,4 @@
- package app;
+package app;
 
 import java.util.Locale;
 import javax.swing.table.DefaultTableModel;
@@ -134,7 +134,7 @@ public class Tienda {
 	// La venta guarda una copia del producto y del precio del momento
 	public void registrarVenta(int fila, String nom, String ape, String emp, int can) {
 		double precio, importe;
-		precio = getPrecio(fila);
+		precio = calcularPrecioFinal(getPrecio(fila));
 		importe = calcularImporte(can, precio);
 		numeroVenta++;
 		modeloVentas.addRow(new Object[] { String.format("V%03d", numeroVenta),

@@ -94,6 +94,8 @@ public class VentanaVentas extends JDialog implements ActionListener {
 		tblLaptops.getColumn("Pantalla").setPreferredWidth(70);
 		tblLaptops.getColumn("Sistema").setPreferredWidth(120);
 		tblLaptops.getColumn("Precio S/.").setPreferredWidth(80);
+		tblLaptops.getColumn("Descuento").setPreferredWidth(75);
+		tblLaptops.getColumn("Precio final S/.").setPreferredWidth(100);
 		tblLaptops.getColumn("Stock").setPreferredWidth(50);
 		tblLaptops.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 		tblLaptops.getTableHeader().setReorderingAllowed(false);
