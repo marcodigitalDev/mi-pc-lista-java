@@ -22,6 +22,7 @@ public class MenuPrincipal extends JFrame implements ActionListener {
 	private JLabel lblResumen;
 	private JButton btnProductos;
 	private JButton btnVentas;
+	private JButton btnClientes;
 	private JButton btnSalir;
 	private Tienda tienda;
 
@@ -51,7 +52,7 @@ public class MenuPrincipal extends JFrame implements ActionListener {
 
 		setTitle("Mi PC Lista");
 		setResizable(false);
-		setBounds(100, 100, 500, 430);
+		setBounds(100, 100, 670, 430);
 		setLocationRelativeTo(null);
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		getContentPane().setLayout(null);
@@ -59,25 +60,25 @@ public class MenuPrincipal extends JFrame implements ActionListener {
 
 		lblLogo = new JLabel("");
 		lblLogo.setIcon(new ImageIcon("src/imagenes/logo.png"));
-		lblLogo.setBounds(117, 12, 251, 88);
+		lblLogo.setBounds(225, 11, 251, 88);
 		getContentPane().add(lblLogo);
 
 		pnlLinea = new JPanel();
 		pnlLinea.setBackground(new Color(225, 0, 0));
-		pnlLinea.setBounds(0, 110, 500, 3);
+		pnlLinea.setBounds(0, 110, 666, 3);
 		getContentPane().add(pnlLinea);
 
 		lblTitulo = new JLabel("Sistema de gestión para vendedores");
 		lblTitulo.setHorizontalAlignment(SwingConstants.CENTER);
 		lblTitulo.setFont(new Font("SansSerif", Font.BOLD, 18));
-		lblTitulo.setBounds(10, 128, 465, 26);
+		lblTitulo.setBounds(10, 128, 656, 26);
 		getContentPane().add(lblTitulo);
 
 		lblResumen = new JLabel("Administre el catálogo de laptops y registre sus ventas.");
 		lblResumen.setHorizontalAlignment(SwingConstants.CENTER);
 		lblResumen.setFont(new Font("SansSerif", Font.PLAIN, 13));
 		lblResumen.setForeground(Color.DARK_GRAY);
-		lblResumen.setBounds(10, 158, 465, 20);
+		lblResumen.setBounds(10, 158, 656, 20);
 		getContentPane().add(lblResumen);
 
 		btnProductos = new JButton("Productos");
@@ -85,7 +86,7 @@ public class MenuPrincipal extends JFrame implements ActionListener {
 		btnProductos.setHorizontalTextPosition(SwingConstants.CENTER);
 		btnProductos.setVerticalTextPosition(SwingConstants.BOTTOM);
 		btnProductos.addActionListener(this);
-		btnProductos.setBounds(53, 205, 180, 110);
+		btnProductos.setBounds(43, 205, 180, 110);
 		getContentPane().add(btnProductos);
 
 		btnVentas = new JButton("Ventas");
@@ -93,14 +94,23 @@ public class MenuPrincipal extends JFrame implements ActionListener {
 		btnVentas.setHorizontalTextPosition(SwingConstants.CENTER);
 		btnVentas.setVerticalTextPosition(SwingConstants.BOTTOM);
 		btnVentas.addActionListener(this);
-		btnVentas.setBounds(253, 205, 180, 110);
+		btnVentas.setBounds(246, 205, 180, 110);
 		getContentPane().add(btnVentas);
+		
+		btnClientes = new JButton("Clientes");
+		btnClientes.setIcon(new ImageIcon("src/imagenes/clientes.png"));
+		btnClientes.setVerticalTextPosition(SwingConstants.BOTTOM);
+		btnClientes.setHorizontalTextPosition(SwingConstants.CENTER);
+		btnClientes.addActionListener(this);
+		btnClientes.setBounds(451, 205, 180, 110);
+		getContentPane().add(btnClientes);
 
 		btnSalir = new JButton("Salir");
 		btnSalir.setIcon(new ImageIcon("src/imagenes/salir.png"));
 		btnSalir.addActionListener(this);
-		btnSalir.setBounds(188, 335, 110, 32);
+		btnSalir.setBounds(290, 344, 110, 32);
 		getContentPane().add(btnSalir);
+		
 	}
 
 	public void actionPerformed(ActionEvent arg0) {
@@ -109,6 +119,9 @@ public class MenuPrincipal extends JFrame implements ActionListener {
 		}
 		if (arg0.getSource() == btnVentas) {
 			actionPerformedBtnVentas(arg0);
+		}
+		if (arg0.getSource() == btnClientes) {
+			actionPerformedBtnClientes(arg0);
 		}
 		if (arg0.getSource() == btnSalir) {
 			actionPerformedBtnSalir(arg0);
@@ -122,6 +135,11 @@ public class MenuPrincipal extends JFrame implements ActionListener {
 
 	protected void actionPerformedBtnVentas(ActionEvent arg0) {
 		VentanaVentas ventana = new VentanaVentas(tienda);
+		ventana.setVisible(true);
+	}
+	
+	protected void actionPerformedBtnClientes(ActionEvent arg0) {
+		VentanaClientes ventana = new VentanaClientes(tienda);
 		ventana.setVisible(true);
 	}
 
