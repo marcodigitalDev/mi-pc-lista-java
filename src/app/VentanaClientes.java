@@ -4,387 +4,384 @@ import java.awt.Color;
 import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import javax.swing.ImageIcon;
+import javax.swing.JButton;
+import javax.swing.JComboBox;
+import javax.swing.JDialog;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
+import javax.swing.JTextField;
+import javax.swing.ListSelectionModel;
+import javax.swing.event.ListSelectionEvent;
+import javax.swing.event.ListSelectionListener;
 
-import javax.swing.*;
-import javax.swing.table.DefaultTableModel;
-import javax.swing.table.TableRowSorter;
+public class VentanaClientes extends JDialog implements ActionListener, ListSelectionListener {
+	private static final long serialVersionUID = 1L;
 
-public class VentanaClientes extends JDialog implements ActionListener {
+	private JLabel lblTitulo;
+	private JLabel lblLogo;
+	private JPanel pnlLinea;
+	private JLabel lblBuscar;
+	private JTextField txtBuscar;
+	private JButton btnConsultar;
+	private JScrollPane scpClientes;
+	private JTable tblClientes;
+	private JLabel lblInformacion;
+	private JLabel lblTipo;
+	private JLabel lblNombre;
+	private JLabel lblDocumento;
+	private JLabel lblContacto;
+	private JLabel lblTelefono;
+	private JLabel lblCorreo;
+	private JLabel lblDireccion;
+	private JComboBox<String> cboTipoCliente;
+	private JTextField txtNombre;
+	private JTextField txtDocumento;
+	private JTextField txtContacto;
+	private JTextField txtTelefono;
+	private JTextField txtCorreo;
+	private JTextField txtDireccion;
+	private JButton btnNuevo;
+	private JButton btnRegistrar;
+	private JButton btnActualizar;
+	private JButton btnEliminar;
+	private Tienda tienda;
 
-    private static final long serialVersionUID = 1L;
+	public VentanaClientes(Tienda tie) {
+		tienda = tie;
 
-    private Tienda tienda;
+		setTitle("Clientes");
+		setModal(true);
+		setResizable(false);
+		setBounds(100, 60, 936, 600);
+		setLocationRelativeTo(null);
+		setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
+		getContentPane().setLayout(null);
+		getContentPane().setBackground(Color.WHITE);
 
-    // Componentes de la ventana
-    private JTextField txtBuscar;
-    private JTextField txtNombre;
-    private JTextField txtDocumento;
-    private JTextField txtCorreo;
-    private JTextField txtTelefono;
-    private JTextField txtContacto;
-    private JTextField txtDireccion;
-    private JComboBox<String> cboTipoCliente;
-    private JTable tblClientes;
-    private JScrollPane scpClientes;
-    private JButton btnConsultar;
-    private JButton btnMostrarTodos;
-    private JButton btnNuevo;
-    private JButton btnRegistrar;
-    private JButton btnActualizar;
-    private JButton btnEliminar;
-    private JLabel lblLogo;
+		lblTitulo = new JLabel("Clientes");
+		lblTitulo.setFont(new Font("SansSerif", Font.BOLD, 22));
+		lblTitulo.setBounds(15, 14, 400, 28);
+		getContentPane().add(lblTitulo);
 
-    private TableRowSorter<DefaultTableModel> ordenador;
-
-    private int filaSeleccionada = -1;
-
-    public VentanaClientes(Tienda tie) {
-
-        tienda = tie;
-
-        setTitle("Gestión de Clientes");
-        setBounds(100, 100, 936, 600);
-        setLocationRelativeTo(null);
-        setResizable(false);
-        setModal(false);
-
-        getContentPane().setLayout(null);
-        getContentPane().setBackground(Color.WHITE);
-
-        // Línea roja superior
-        JPanel pnlLinea = new JPanel();
-        pnlLinea.setBackground(new Color(225, 0, 0));
-        pnlLinea.setBounds(0, 53, 936, 3);
-        getContentPane().add(pnlLinea);
-
-        // Título
-        JLabel lblClientes = new JLabel("Clientes");
-        lblClientes.setFont(new Font("SansSerif", Font.BOLD, 22));
-        lblClientes.setBounds(22, 14, 400, 28);
-        getContentPane().add(lblClientes);
-        
-        //Logo
-        lblLogo = new JLabel("");
+		lblLogo = new JLabel("");
 		lblLogo.setIcon(new ImageIcon("src/imagenes/logo_pequeno.png"));
 		lblLogo.setBounds(779, 5, 126, 44);
 		getContentPane().add(lblLogo);
 
-        // Búsqueda
-        JLabel lblBuscarClientes = new JLabel("Buscar Clientes:");
-        lblBuscarClientes.setBounds(22, 75, 100, 16);
-        getContentPane().add(lblBuscarClientes);
-
-        txtBuscar = new JTextField();
-        txtBuscar.setBounds(105, 71, 540, 25);
-        getContentPane().add(txtBuscar);
-
-        btnConsultar = new JButton("Consultar");
-        btnConsultar.setBounds(667, 67, 110, 32);
-        getContentPane().add(btnConsultar);
-        btnConsultar.setIcon(new ImageIcon("src/imagenes/buscar.png"));
-
-        btnMostrarTodos = new JButton("Mostrar todos");
-        btnMostrarTodos.setBounds(782, 67, 120, 32);
-        getContentPane().add(btnMostrarTodos);
-
-        // Tabla de clientes
-        scpClientes = new JScrollPane();
-        scpClientes.setBounds(22, 123, 880, 220);
-        getContentPane().add(scpClientes);
-
-        tblClientes = new JTable();
-        tblClientes.setModel(tienda.getModeloClientes());
-        // Las celdas no se editan directamente en la tabla
-        tblClientes.setDefaultEditor(Object.class, null);
-        scpClientes.setViewportView(tblClientes);
-
-        ordenador = new TableRowSorter<DefaultTableModel>(
-                tienda.getModeloClientes());
-
-        tblClientes.setRowSorter(ordenador);
-
-        // Información del cliente
-        JLabel lblInformacion = new JLabel("Información del Cliente");
-        lblInformacion.setFont(new Font("SansSerif", Font.BOLD, 13));
-        lblInformacion.setBounds(23, 360, 600, 18);
-        getContentPane().add(lblInformacion);
-
-        JLabel lblTipo = new JLabel("Tipo de Cliente");
-        lblTipo.setBounds(23, 396, 120, 16);
-        getContentPane().add(lblTipo);
-
-        cboTipoCliente = new JComboBox<String>();
-        cboTipoCliente.addItem("Persona natural");
-        cboTipoCliente.addItem("Empresa");
-        cboTipoCliente.setBounds(122, 393, 160, 25);
-        getContentPane().add(cboTipoCliente);
-
-        JLabel lblNombre = new JLabel("Nombre / Razón Social");
-        lblNombre.setBounds(314, 396, 120, 16);
-        getContentPane().add(lblNombre);
-
-        txtNombre = new JTextField();
-        txtNombre.setBounds(434, 392, 160, 25);
-        getContentPane().add(txtNombre);
-
-        JLabel lblDocumento = new JLabel("DNI / RUC");
-        lblDocumento.setBounds(632, 395, 120, 16);
-        getContentPane().add(lblDocumento);
-
-        txtDocumento = new JTextField();
-        txtDocumento.setBounds(736, 391, 160, 25);
-        getContentPane().add(txtDocumento);
-
-        JLabel lblContacto = new JLabel("Contacto");
-        lblContacto.setBounds(23, 434, 120, 16);
-        getContentPane().add(lblContacto);
-
-        txtContacto = new JTextField();
-        txtContacto.setBounds(123, 430, 160, 25);
-        getContentPane().add(txtContacto);
-
-        JLabel lblTelefono = new JLabel("Teléfono");
-        lblTelefono.setBounds(314, 434, 120, 16);
-        getContentPane().add(lblTelefono);
-
-        txtTelefono = new JTextField();
-        txtTelefono.setBounds(434, 430, 160, 25);
-        getContentPane().add(txtTelefono);
-
-        JLabel lblCorreo = new JLabel("Correo");
-        lblCorreo.setBounds(632, 433, 120, 16);
-        getContentPane().add(lblCorreo);
-
-        txtCorreo = new JTextField();
-        txtCorreo.setBounds(736, 429, 160, 25);
-        getContentPane().add(txtCorreo);
-
-        JLabel lblDireccion = new JLabel("Dirección");
-        lblDireccion.setBounds(23, 472, 120, 16);
-        getContentPane().add(lblDireccion);
-
-        txtDireccion = new JTextField();
-        txtDireccion.setBounds(123, 468, 160, 25);
-        getContentPane().add(txtDireccion);
-
-        // Botones
-        btnNuevo = new JButton("Nuevo");
-        btnNuevo.setBounds(22, 511, 125, 32);
-        getContentPane().add(btnNuevo);
-        btnNuevo.setIcon(new ImageIcon("src/imagenes/nuevo.png"));
-
-        btnRegistrar = new JButton("Registrar");
-        btnRegistrar.setBounds(162, 511, 125, 32);
-        getContentPane().add(btnRegistrar);
-        btnRegistrar.setIcon(new ImageIcon("src/imagenes/guardar.png"));
-
-        btnActualizar = new JButton("Actualizar");
-        btnActualizar.setEnabled(false);
-        btnActualizar.setBounds(302, 511, 125, 32);
-        getContentPane().add(btnActualizar);
-        btnActualizar.setIcon(new ImageIcon("src/imagenes/editar.png"));
-
-        btnEliminar = new JButton("Eliminar");
-        btnEliminar.setEnabled(false);
-        btnEliminar.setBounds(442, 511, 125, 32);
-        getContentPane().add(btnEliminar);
-        btnEliminar.setIcon(new ImageIcon("src/imagenes/eliminar.png"));
-
-        // Eventos de los botones
-        btnConsultar.addActionListener(this);
-        btnMostrarTodos.addActionListener(this);
-        btnNuevo.addActionListener(this);
-        btnRegistrar.addActionListener(this);
-        btnActualizar.addActionListener(this);
-        btnEliminar.addActionListener(this);
-
-        // Seleccionar una fila de la tabla
-        tblClientes.getSelectionModel().addListSelectionListener(e -> {
-
-            if (!e.getValueIsAdjusting()) {
-
-                int filaVista = tblClientes.getSelectedRow();
-                if (filaVista >= 0) {
-
-                filaSeleccionada = tblClientes.convertRowIndexToModel(filaVista);
-
-                cargarDatosCliente(filaSeleccionada);
-
-                btnActualizar.setEnabled(true);
-                btnEliminar.setEnabled(true);
-                btnRegistrar.setEnabled(false);
-                }
-            }
-        });
-    }
-
-    private void cargarDatosCliente(int fila) {
-
-        cboTipoCliente.setSelectedItem(tienda.getDatoCliente(fila, 1));
-        txtNombre.setText(tienda.getDatoCliente(fila, 2));
-        txtDocumento.setText(tienda.getDatoCliente(fila, 3));
-        txtContacto.setText(tienda.getDatoCliente(fila, 4));
-        txtTelefono.setText(tienda.getDatoCliente(fila, 5));
-        txtCorreo.setText(tienda.getDatoCliente(fila, 6));
-        txtDireccion.setText(tienda.getDatoCliente(fila, 7));
-    }
-
-    private void limpiarCampos() {
-
-        cboTipoCliente.setSelectedIndex(0);
-        txtNombre.setText("");
-        txtDocumento.setText("");
-        txtContacto.setText("");
-        txtTelefono.setText("");
-        txtCorreo.setText("");
-        txtDireccion.setText("");
-
-        tblClientes.clearSelection();
-
-        filaSeleccionada = -1;
-
-        btnRegistrar.setEnabled(true);
-        btnActualizar.setEnabled(false);
-        btnEliminar.setEnabled(false);
-    }
-
-    private boolean validarCampos() {
-
-        if (txtNombre.getText().trim().isEmpty()
-                || txtDocumento.getText().trim().isEmpty()) {
-
-            JOptionPane.showMessageDialog(this,
-                    "Debe ingresar el nombre y el DNI/RUC del cliente.",
-                    "Datos incompletos",
-                    JOptionPane.WARNING_MESSAGE);
-
-            return false;
-        }
-
-        String documento = txtDocumento.getText().trim();
-        boolean esEmpresa = "Empresa".equals(cboTipoCliente.getSelectedItem());
-
-        if (esEmpresa && !documento.matches("\\d{11}")) {
-            advertir("El RUC debe tener 11 dígitos.");
-            return false;
-        }
-
-        if (!esEmpresa && !documento.matches("\\d{8}")) {
-            advertir("El DNI debe tener 8 dígitos.");
-            return false;
-        }
-
-        if (tienda.existeDocumentoCliente(documento, filaSeleccionada)) {
-            advertir("Ya existe un cliente con el DNI/RUC " + documento + ".");
-            return false;
-        }
-
-        return true;
-    }
-
-    private void advertir(String texto) {
-        JOptionPane.showMessageDialog(this, texto, "Datos no válidos",
-                JOptionPane.WARNING_MESSAGE);
-    }
-
-    @Override
-    public void actionPerformed(ActionEvent e) {
-
-        Object boton = e.getSource();
-
-        // Consultar
-        if (boton == btnConsultar) {
-
-            String busqueda = txtBuscar.getText().trim();
-
-            if (busqueda.isEmpty()) {
-                ordenador.setRowFilter(null);
-            } else {
-                ordenador.setRowFilter(new RowFilter<DefaultTableModel, Integer>() {
-                    @Override
-                    public boolean include(Entry<? extends DefaultTableModel, ? extends Integer> fila) {
-                        return tienda.coincideBusquedaCliente(fila.getIdentifier(), busqueda);
-                    }
-                });
-            }
-        }
-
-        // Mostrar todos
-        else if (boton == btnMostrarTodos) {
-
-            txtBuscar.setText("");
-            ordenador.setRowFilter(null);
-        }
-
-        // Nuevo
-        else if (boton == btnNuevo) {
-
-            limpiarCampos();
-        }
-
-        // Registrar
-        else if (boton == btnRegistrar) {
-
-            if (validarCampos()) {
-
-                tienda.registrarCliente(
-                        cboTipoCliente.getSelectedItem().toString(),
-                        txtNombre.getText().trim(),
-                        txtDocumento.getText().trim(),
-                        txtContacto.getText().trim(),
-                        txtTelefono.getText().trim(),
-                        txtCorreo.getText().trim(),
-                        txtDireccion.getText().trim());
-
-                JOptionPane.showMessageDialog(this,
-                        "Cliente registrado correctamente.");
-
-                limpiarCampos();
-            }
-        }
-
-        // Actualizar
-        else if (boton == btnActualizar) {
-
-            if (filaSeleccionada >= 0 && validarCampos()) {
-
-                tienda.actualizarCliente(
-                        filaSeleccionada,
-                        cboTipoCliente.getSelectedItem().toString(),
-                        txtNombre.getText().trim(),
-                        txtDocumento.getText().trim(),
-                        txtContacto.getText().trim(),
-                        txtTelefono.getText().trim(),
-                        txtCorreo.getText().trim(),
-                        txtDireccion.getText().trim());
-
-                JOptionPane.showMessageDialog(this,
-                        "Cliente actualizado correctamente.");
-
-                limpiarCampos();
-            }
-        }
-
-        // Eliminar
-        else if (boton == btnEliminar) {
-
-            if (filaSeleccionada >= 0) {
-
-                int respuesta = JOptionPane.showConfirmDialog(this,
-                        "¿Está seguro de eliminar este cliente?",
-                        "Confirmar eliminación",
-                        JOptionPane.YES_NO_OPTION);
-
-                if (respuesta == JOptionPane.YES_OPTION) {
-
-                    tienda.eliminarCliente(filaSeleccionada);
-
-                    JOptionPane.showMessageDialog(this,
-                            "Cliente eliminado correctamente.");
-
-                    limpiarCampos();
-                }
-            }
-        }
-    }
+		pnlLinea = new JPanel();
+		pnlLinea.setBackground(new Color(225, 0, 0));
+		pnlLinea.setBounds(0, 54, 936, 3);
+		getContentPane().add(pnlLinea);
+
+		lblBuscar = new JLabel("Código, nombre o DNI/RUC");
+		lblBuscar.setBounds(15, 74, 170, 16);
+		getContentPane().add(lblBuscar);
+
+		txtBuscar = new JTextField();
+		txtBuscar.setBounds(185, 70, 380, 25);
+		getContentPane().add(txtBuscar);
+		txtBuscar.setColumns(10);
+
+		btnConsultar = new JButton("Consultar");
+		btnConsultar.setIcon(new ImageIcon("src/imagenes/buscar.png"));
+		btnConsultar.addActionListener(this);
+		btnConsultar.setBounds(580, 66, 125, 32);
+		getContentPane().add(btnConsultar);
+
+		scpClientes = new JScrollPane();
+		scpClientes.setBounds(15, 108, 890, 220);
+		getContentPane().add(scpClientes);
+
+		tblClientes = new JTable();
+		tblClientes.setModel(tienda.getModeloClientes());
+		tblClientes.setRowHeight(24);
+		tblClientes.setSelectionBackground(new Color(255, 215, 215));
+		tblClientes.setSelectionForeground(Color.BLACK);
+		tblClientes.setShowGrid(true);
+		tblClientes.setGridColor(new Color(225, 225, 225));
+		tblClientes.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+		tblClientes.getTableHeader().setReorderingAllowed(false);
+		// Las celdas no se editan directamente en la tabla
+		tblClientes.setDefaultEditor(Object.class, null);
+		// Al seleccionar una fila se ejecuta valueChanged
+		tblClientes.getSelectionModel().addListSelectionListener(this);
+		scpClientes.setViewportView(tblClientes);
+
+		lblInformacion = new JLabel("Información del cliente");
+		lblInformacion.setFont(new Font("SansSerif", Font.BOLD, 13));
+		lblInformacion.setBounds(15, 342, 600, 18);
+		getContentPane().add(lblInformacion);
+
+		lblTipo = new JLabel("Tipo de cliente");
+		lblTipo.setBounds(15, 378, 120, 16);
+		getContentPane().add(lblTipo);
+
+		cboTipoCliente = new JComboBox<String>();
+		cboTipoCliente.addItem("Persona natural");
+		cboTipoCliente.addItem("Empresa");
+		cboTipoCliente.setBounds(135, 374, 160, 25);
+		getContentPane().add(cboTipoCliente);
+
+		lblNombre = new JLabel("Nombre / Razón social");
+		lblNombre.setBounds(320, 378, 120, 16);
+		getContentPane().add(lblNombre);
+
+		txtNombre = new JTextField();
+		txtNombre.setBounds(440, 374, 160, 25);
+		getContentPane().add(txtNombre);
+		txtNombre.setColumns(10);
+
+		lblDocumento = new JLabel("DNI / RUC");
+		lblDocumento.setBounds(625, 378, 120, 16);
+		getContentPane().add(lblDocumento);
+
+		txtDocumento = new JTextField();
+		txtDocumento.setBounds(745, 374, 160, 25);
+		getContentPane().add(txtDocumento);
+		txtDocumento.setColumns(10);
+
+		lblContacto = new JLabel("Contacto");
+		lblContacto.setBounds(15, 416, 120, 16);
+		getContentPane().add(lblContacto);
+
+		txtContacto = new JTextField();
+		txtContacto.setBounds(135, 412, 160, 25);
+		getContentPane().add(txtContacto);
+		txtContacto.setColumns(10);
+
+		lblTelefono = new JLabel("Teléfono");
+		lblTelefono.setBounds(320, 416, 120, 16);
+		getContentPane().add(lblTelefono);
+
+		txtTelefono = new JTextField();
+		txtTelefono.setBounds(440, 412, 160, 25);
+		getContentPane().add(txtTelefono);
+		txtTelefono.setColumns(10);
+
+		lblCorreo = new JLabel("Correo");
+		lblCorreo.setBounds(625, 416, 120, 16);
+		getContentPane().add(lblCorreo);
+
+		txtCorreo = new JTextField();
+		txtCorreo.setBounds(745, 412, 160, 25);
+		getContentPane().add(txtCorreo);
+		txtCorreo.setColumns(10);
+
+		lblDireccion = new JLabel("Dirección");
+		lblDireccion.setBounds(15, 454, 120, 16);
+		getContentPane().add(lblDireccion);
+
+		txtDireccion = new JTextField();
+		txtDireccion.setBounds(135, 450, 465, 25);
+		getContentPane().add(txtDireccion);
+		txtDireccion.setColumns(10);
+
+		btnNuevo = new JButton("Nuevo");
+		btnNuevo.setIcon(new ImageIcon("src/imagenes/nuevo.png"));
+		btnNuevo.addActionListener(this);
+		btnNuevo.setBounds(15, 502, 125, 32);
+		getContentPane().add(btnNuevo);
+
+		btnRegistrar = new JButton("Registrar");
+		btnRegistrar.setIcon(new ImageIcon("src/imagenes/guardar.png"));
+		btnRegistrar.addActionListener(this);
+		btnRegistrar.setBounds(155, 502, 125, 32);
+		getContentPane().add(btnRegistrar);
+
+		btnActualizar = new JButton("Actualizar");
+		btnActualizar.setIcon(new ImageIcon("src/imagenes/editar.png"));
+		btnActualizar.addActionListener(this);
+		btnActualizar.setBounds(295, 502, 125, 32);
+		getContentPane().add(btnActualizar);
+
+		btnEliminar = new JButton("Eliminar");
+		btnEliminar.setIcon(new ImageIcon("src/imagenes/eliminar.png"));
+		btnEliminar.addActionListener(this);
+		btnEliminar.setBounds(435, 502, 125, 32);
+		getContentPane().add(btnEliminar);
+
+		limpiarCampos();
+	}
+
+	public void actionPerformed(ActionEvent arg0) {
+		if (arg0.getSource() == btnConsultar) {
+			actionPerformedBtnConsultar(arg0);
+		}
+		if (arg0.getSource() == btnNuevo) {
+			actionPerformedBtnNuevo(arg0);
+		}
+		if (arg0.getSource() == btnRegistrar) {
+			actionPerformedBtnRegistrar(arg0);
+		}
+		if (arg0.getSource() == btnActualizar) {
+			actionPerformedBtnActualizar(arg0);
+		}
+		if (arg0.getSource() == btnEliminar) {
+			actionPerformedBtnEliminar(arg0);
+		}
+	}
+
+	// Se ejecuta al cambiar la fila seleccionada en la tabla
+	public void valueChanged(ListSelectionEvent arg0) {
+		if (tblClientes.getSelectedRow() == -1) {
+			limpiarCampos();
+		}
+		else {
+			mostrarCliente(tblClientes.getSelectedRow());
+		}
+	}
+
+	// Selecciona el primer cliente que contiene el texto buscado
+	protected void actionPerformedBtnConsultar(ActionEvent arg0) {
+		String busqueda;
+		int fila;
+
+		busqueda = getTexto(txtBuscar);
+
+		if (busqueda.equals("")) {
+			mensaje("Ingrese un código, nombre o DNI/RUC");
+			return;
+		}
+
+		fila = tienda.buscarCliente(busqueda);
+		if (fila == -1) {
+			mensaje("No se encontró ningún cliente");
+		}
+		else {
+			seleccionar(fila);
+		}
+	}
+
+	protected void actionPerformedBtnNuevo(ActionEvent arg0) {
+		tblClientes.clearSelection();
+		limpiarCampos();
+		txtNombre.requestFocus();
+	}
+
+	protected void actionPerformedBtnRegistrar(ActionEvent arg0) {
+		if (datosValidos()) {
+			tienda.registrarCliente(
+					cboTipoCliente.getSelectedItem().toString(), getTexto(txtNombre),
+					getTexto(txtDocumento), getTexto(txtContacto), getTexto(txtTelefono),
+					getTexto(txtCorreo), getTexto(txtDireccion));
+			// El cliente nuevo queda en la última fila
+			seleccionar(tienda.getModeloClientes().getRowCount() - 1);
+			mensaje("Cliente registrado");
+		}
+	}
+
+	protected void actionPerformedBtnActualizar(ActionEvent arg0) {
+		int fila;
+
+		fila = tblClientes.getSelectedRow();
+
+		if (datosValidos()) {
+			tienda.actualizarCliente(fila,
+					cboTipoCliente.getSelectedItem().toString(), getTexto(txtNombre),
+					getTexto(txtDocumento), getTexto(txtContacto), getTexto(txtTelefono),
+					getTexto(txtCorreo), getTexto(txtDireccion));
+			mostrarCliente(fila);
+			mensaje("Cliente actualizado");
+		}
+	}
+
+	protected void actionPerformedBtnEliminar(ActionEvent arg0) {
+		int fila, respuesta;
+
+		fila = tblClientes.getSelectedRow();
+		respuesta = JOptionPane.showConfirmDialog(this,
+				"¿Eliminar al cliente " + tienda.getDatoCliente(fila, 0) + "?",
+				"Confirmar", JOptionPane.YES_NO_OPTION);
+
+		if (respuesta == JOptionPane.YES_OPTION) {
+			tblClientes.clearSelection();
+			tienda.eliminarCliente(fila);
+		}
+	}
+
+	String getTexto(JTextField txt) {
+		return txt.getText().trim();
+	}
+
+	// Si hay un error, muestra un mensaje y retorna false
+	boolean datosValidos() {
+		String documento;
+
+		if (getTexto(txtNombre).equals("") || getTexto(txtDocumento).equals("")) {
+			mensaje("Ingrese el nombre y el DNI/RUC del cliente");
+			return false;
+		}
+
+		documento = getTexto(txtDocumento);
+
+		// Revisa letra por letra que el documento tenga solo números
+		for (int i = 0; i < documento.length(); i++) {
+			if (!Character.isDigit(documento.charAt(i))) {
+				mensaje("El DNI/RUC debe tener solo números");
+				return false;
+			}
+		}
+		// Índice 1 del combo: "Empresa"
+		if (cboTipoCliente.getSelectedIndex() == 1 && documento.length() != 11) {
+			mensaje("El RUC debe tener 11 dígitos");
+			return false;
+		}
+		// Índice 0 del combo: "Persona natural"
+		if (cboTipoCliente.getSelectedIndex() == 0 && documento.length() != 8) {
+			mensaje("El DNI debe tener 8 dígitos");
+			return false;
+		}
+		// Al registrar no hay fila seleccionada (-1); al actualizar, se excluye
+		// la fila del propio cliente
+		if (tienda.existeDocumentoCliente(documento, tblClientes.getSelectedRow())) {
+			mensaje("Ya existe un cliente con el DNI/RUC " + documento);
+			return false;
+		}
+		return true;
+	}
+
+	void mostrarCliente(int fila) {
+		lblInformacion.setText("Cliente seleccionado: " + tienda.getDatoCliente(fila, 0));
+		cboTipoCliente.setSelectedItem(tienda.getDatoCliente(fila, 1));
+		txtNombre.setText(tienda.getDatoCliente(fila, 2));
+		txtDocumento.setText(tienda.getDatoCliente(fila, 3));
+		txtContacto.setText(tienda.getDatoCliente(fila, 4));
+		txtTelefono.setText(tienda.getDatoCliente(fila, 5));
+		txtCorreo.setText(tienda.getDatoCliente(fila, 6));
+		txtDireccion.setText(tienda.getDatoCliente(fila, 7));
+		habilitarBotones(true);
+	}
+
+	void limpiarCampos() {
+		lblInformacion.setText("Nuevo cliente (el código se genera al registrar)");
+		cboTipoCliente.setSelectedIndex(0);
+		txtNombre.setText("");
+		txtDocumento.setText("");
+		txtContacto.setText("");
+		txtTelefono.setText("");
+		txtCorreo.setText("");
+		txtDireccion.setText("");
+		habilitarBotones(false);
+	}
+
+	// Con un cliente seleccionado se puede actualizar o eliminar; si no, registrar
+	void habilitarBotones(boolean seleccionado) {
+		btnRegistrar.setEnabled(!seleccionado);
+		btnActualizar.setEnabled(seleccionado);
+		btnEliminar.setEnabled(seleccionado);
+	}
+
+	// Selecciona la fila y desplaza la tabla hasta que se vea
+	void seleccionar(int fila) {
+		tblClientes.setRowSelectionInterval(fila, fila);
+		tblClientes.scrollRectToVisible(tblClientes.getCellRect(fila, 0, true));
+	}
+
+	void mensaje(String cad) {
+		JOptionPane.showMessageDialog(this, cad);
+	}
 }

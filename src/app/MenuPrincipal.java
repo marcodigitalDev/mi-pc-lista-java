@@ -26,6 +26,8 @@ public class MenuPrincipal extends JFrame implements ActionListener {
 	private JButton btnSalir;
 	private Tienda tienda;
 
+	// Código generado por WindowBuilder: aplica el aspecto del sistema operativo
+	// y abre el menú. No hace falta modificarlo.
 	public static void main(String[] args) {
 		try {
 			UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());

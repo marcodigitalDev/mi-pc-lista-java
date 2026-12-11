@@ -14,11 +14,8 @@ import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
-import javax.swing.RowFilter;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
-import javax.swing.table.DefaultTableModel;
-import javax.swing.table.TableRowSorter;
 
 public class VentanaProductos extends JDialog implements ActionListener, ListSelectionListener {
 	private static final long serialVersionUID = 1L;
@@ -59,9 +56,6 @@ public class VentanaProductos extends JDialog implements ActionListener, ListSel
 	private JLabel lblPrecioMaximo;
 	private JTextField txtPrecioMinimo;
 	private JTextField txtPrecioMaximo;
-	private JButton btnMostrarTodos;
-	// Filtra las filas visibles sin copiar el modelo de la tienda
-	private TableRowSorter<DefaultTableModel> ordenador;
 
 	public VentanaProductos(Tienda tie) {
 		tienda = tie;
@@ -143,13 +137,8 @@ public class VentanaProductos extends JDialog implements ActionListener, ListSel
 		tblLaptops.getTableHeader().setReorderingAllowed(false);
 		// Las celdas no se editan directamente en la tabla
 		tblLaptops.setDefaultEditor(Object.class, null);
+		// Al seleccionar una fila se ejecuta valueChanged
 		tblLaptops.getSelectionModel().addListSelectionListener(this);
-		ordenador = new TableRowSorter<DefaultTableModel>(tienda.getModeloLaptops());
-		// Solo se usa para filtrar; el orden de las filas no cambia
-		for (int j = 0; j < tienda.getModeloLaptops().getColumnCount(); j++) {
-			ordenador.setSortable(j, false);
-		}
-		tblLaptops.setRowSorter(ordenador);
 		scpLaptops.setViewportView(tblLaptops);
 
 		lblCodigo = new JLabel("");
@@ -259,13 +248,8 @@ public class VentanaProductos extends JDialog implements ActionListener, ListSel
 		btnConsultar = new JButton("Consultar");
 		btnConsultar.setIcon(new ImageIcon("src/imagenes/buscar.png"));
 		btnConsultar.addActionListener(this);
-		btnConsultar.setBounds(670, 66, 110, 32);
+		btnConsultar.setBounds(580, 66, 125, 32);
 		getContentPane().add(btnConsultar);
-
-		btnMostrarTodos = new JButton("Mostrar todos");
-		btnMostrarTodos.addActionListener(this);
-		btnMostrarTodos.setBounds(785, 66, 120, 32);
-		getContentPane().add(btnMostrarTodos);
 
 		btnEliminar = new JButton("Eliminar");
 		btnEliminar.setIcon(new ImageIcon("src/imagenes/eliminar.png"));
@@ -279,9 +263,6 @@ public class VentanaProductos extends JDialog implements ActionListener, ListSel
 	public void actionPerformed(ActionEvent arg0) {
 		if (arg0.getSource() == btnConsultar) {
 			actionPerformedBtnConsultar(arg0);
-		}
-		if (arg0.getSource() == btnMostrarTodos) {
-			actionPerformedBtnMostrarTodos(arg0);
 		}
 		if (arg0.getSource() == btnNuevo) {
 			actionPerformedBtnNuevo(arg0);
@@ -303,71 +284,57 @@ public class VentanaProductos extends JDialog implements ActionListener, ListSel
 			limpiarCampos();
 		}
 		else {
-			mostrarLaptop(filaSeleccionada());
+			mostrarLaptop(tblLaptops.getSelectedRow());
 		}
 	}
 
+	// Con código: selecciona esa laptop en la tabla.
+	// Sin código: muestra las laptops con stock dentro del rango de precios.
 	protected void actionPerformedBtnConsultar(ActionEvent arg0) {
-		final String codigo = getTexto(txtBuscar);
-		String minimoTexto = getTexto(txtPrecioMinimo);
-		String maximoTexto = getTexto(txtPrecioMaximo);
-		final boolean filtrarPrecio = !minimoTexto.isEmpty() || !maximoTexto.isEmpty();
-		final double minimo, maximo;
+		String codigo, minimoTexto, maximoTexto, lista;
+		double minimo, maximo;
+		int fila;
 
-		if (codigo.isEmpty() && !filtrarPrecio) {
-			mensaje("Ingrese un código o un rango de precios");
+		codigo = getTexto(txtBuscar);
+		minimoTexto = getTexto(txtPrecioMinimo);
+		maximoTexto = getTexto(txtPrecioMaximo);
+
+		if (!codigo.equals("")) {
+			fila = tienda.buscarFila(tienda.getModeloLaptops(), codigo);
+			if (fila == -1) {
+				mensaje("No existe una laptop con ese código");
+			}
+			else {
+				seleccionar(fila);
+			}
 			return;
 		}
 
-		if (filtrarPrecio) {
-			if (minimoTexto.isEmpty() || maximoTexto.isEmpty()) {
-				mensaje("Ingrese el precio mínimo y máximo");
-				return;
-			}
-			try {
-				minimo = Double.parseDouble(minimoTexto);
-				maximo = Double.parseDouble(maximoTexto);
-			}
-			catch (NumberFormatException e) {
-				mensaje("Ingrese precios numéricos válidos");
-				return;
-			}
-			if (minimo < 0 || maximo < 0 || minimo > maximo) {
-				mensaje("Ingrese un rango de precios válido");
-				return;
-			}
+		if (minimoTexto.equals("") || maximoTexto.equals("")) {
+			mensaje("Ingrese un código, o el precio mínimo y máximo");
+			return;
+		}
+		try {
+			minimo = Double.parseDouble(minimoTexto);
+			maximo = Double.parseDouble(maximoTexto);
+		}
+		catch (NumberFormatException e) {
+			mensaje("Ingrese precios numéricos válidos");
+			return;
+		}
+		if (minimo < 0 || maximo < 0 || minimo > maximo) {
+			mensaje("Ingrese un rango de precios válido");
+			return;
+		}
+
+		lista = tienda.buscarPorPrecio(minimo, maximo);
+		if (lista.equals("")) {
+			mensaje("No se encontraron laptops disponibles");
 		}
 		else {
-			minimo = 0;
-			maximo = Double.MAX_VALUE;
+			mensaje("Laptops disponibles entre S/. " + minimoTexto + " y S/. " + maximoTexto
+					+ ":\n" + lista);
 		}
-
-		tblLaptops.clearSelection();
-		ordenador.setRowFilter(new RowFilter<DefaultTableModel, Integer>() {
-			public boolean include(Entry<? extends DefaultTableModel, ? extends Integer> entrada) {
-				return tienda.coincideBusqueda(entrada.getIdentifier(), codigo, minimo, maximo,
-						filtrarPrecio);
-			}
-		});
-
-		if (tblLaptops.getRowCount() == 0) {
-			if (filtrarPrecio) {
-				mensaje("No se encontraron laptops disponibles");
-			}
-			else {
-				mensaje("No existe una laptop con ese código");
-			}
-		}
-		else if (tblLaptops.getRowCount() == 1) {
-			seleccionar(0);
-		}
-	}
-
-	protected void actionPerformedBtnMostrarTodos(ActionEvent arg0) {
-		txtBuscar.setText("");
-		txtPrecioMinimo.setText("");
-		txtPrecioMaximo.setText("");
-		quitarFiltro();
 	}
 
 	protected void actionPerformedBtnNuevo(ActionEvent arg0) {
@@ -382,9 +349,8 @@ public class VentanaProductos extends JDialog implements ActionListener, ListSel
 					getTexto(txtMarca), getTexto(txtModelo), getTexto(txtProcesador),
 					getTexto(txtRam), getTexto(txtAlmacenamiento), getTexto(txtPantalla),
 					getTexto(txtSistema), getPrecio(), getStock());
-			// La nueva laptop podría no cumplir el filtro actual
-			quitarFiltro();
-			seleccionar(tblLaptops.convertRowIndexToView(tienda.getModeloLaptops().getRowCount() - 1));
+			// La laptop nueva queda en la última fila
+			seleccionar(tienda.getModeloLaptops().getRowCount() - 1);
 			mensaje("Laptop registrada");
 		}
 	}
@@ -392,7 +358,7 @@ public class VentanaProductos extends JDialog implements ActionListener, ListSel
 	protected void actionPerformedBtnActualizar(ActionEvent arg0) {
 		int fila;
 
-		fila = filaSeleccionada();
+		fila = tblLaptops.getSelectedRow();
 
 		if (datosValidos()) {
 			tienda.actualizarLaptop(fila,
@@ -407,7 +373,7 @@ public class VentanaProductos extends JDialog implements ActionListener, ListSel
 	protected void actionPerformedBtnEliminar(ActionEvent arg0) {
 		int fila, respuesta;
 
-		fila = filaSeleccionada();
+		fila = tblLaptops.getSelectedRow();
 		respuesta = JOptionPane.showConfirmDialog(this,
 				"¿Eliminar la laptop " + tienda.getDatoLaptop(fila, 0) + "?",
 				"Confirmar", JOptionPane.YES_NO_OPTION);
@@ -444,15 +410,13 @@ public class VentanaProductos extends JDialog implements ActionListener, ListSel
 		}
 	}
 
-	boolean estaVacio(JTextField txt) {
-		return getTexto(txt).equals("");
-	}
-
 	// Si hay un error, muestra un mensaje y retorna false
 	boolean datosValidos() {
-		if (estaVacio(txtMarca) || estaVacio(txtModelo) || estaVacio(txtProcesador)
-				|| estaVacio(txtRam) || estaVacio(txtAlmacenamiento) || estaVacio(txtPantalla)
-				|| estaVacio(txtSistema) || estaVacio(txtPrecio) || estaVacio(txtStock)) {
+		if (getTexto(txtMarca).equals("") || getTexto(txtModelo).equals("")
+				|| getTexto(txtProcesador).equals("") || getTexto(txtRam).equals("")
+				|| getTexto(txtAlmacenamiento).equals("") || getTexto(txtPantalla).equals("")
+				|| getTexto(txtSistema).equals("") || getTexto(txtPrecio).equals("")
+				|| getTexto(txtStock).equals("")) {
 			mensaje("Complete todos los campos");
 			return false;
 		}
@@ -502,18 +466,7 @@ public class VentanaProductos extends JDialog implements ActionListener, ListSel
 		btnEliminar.setEnabled(seleccionada);
 	}
 
-	// Índice en el modelo de la tienda de la fila seleccionada en la tabla
-	// (con filtro, el índice visible no coincide con el del modelo)
-	int filaSeleccionada() {
-		return tblLaptops.convertRowIndexToModel(tblLaptops.getSelectedRow());
-	}
-
-	void quitarFiltro() {
-		tblLaptops.clearSelection();
-		ordenador.setRowFilter(null);
-	}
-
-	// Recibe el índice visible en la tabla y la desplaza hasta mostrar esa fila
+	// Selecciona la fila y desplaza la tabla hasta que se vea
 	void seleccionar(int fila) {
 		tblLaptops.setRowSelectionInterval(fila, fila);
 		tblLaptops.scrollRectToVisible(tblLaptops.getCellRect(fila, 0, true));
