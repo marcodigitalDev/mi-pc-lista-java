@@ -14,8 +14,6 @@ import javax.swing.SwingConstants;
 import javax.swing.UIManager;
 
 public class MenuPrincipal extends JFrame implements ActionListener {
-	private static final long serialVersionUID = 1L;
-
 	private JLabel lblLogo;
 	private JPanel pnlLinea;
 	private JLabel lblTitulo;
@@ -26,6 +24,8 @@ public class MenuPrincipal extends JFrame implements ActionListener {
 	private JButton btnSalir;
 	private Tienda tienda;
 
+	// Código generado por WindowBuilder: aplica el aspecto del sistema operativo
+	// y abre el menú. No hace falta modificarlo.
 	public static void main(String[] args) {
 		try {
 			UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());

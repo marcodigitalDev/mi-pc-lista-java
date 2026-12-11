@@ -18,40 +18,42 @@ public class Tienda {
 		numeroVenta = 0;
 		numeroCliente = 0;
 
+		// El número de cada columna se usa en getDatoLaptop(fila, columna)
 		modeloLaptops = new DefaultTableModel();
-		modeloLaptops.addColumn("Código");
-		modeloLaptops.addColumn("Marca");
-		modeloLaptops.addColumn("Modelo");
-		modeloLaptops.addColumn("Procesador");
-		modeloLaptops.addColumn("RAM");
-		modeloLaptops.addColumn("Almacenamiento");
-		modeloLaptops.addColumn("Pantalla");
-		modeloLaptops.addColumn("Sistema");
-		modeloLaptops.addColumn("Precio S/.");
-		modeloLaptops.addColumn("Descuento");
-		modeloLaptops.addColumn("Precio final S/.");
-		modeloLaptops.addColumn("Stock");
+		modeloLaptops.addColumn("Código");           // 0
+		modeloLaptops.addColumn("Marca");            // 1
+		modeloLaptops.addColumn("Modelo");           // 2
+		modeloLaptops.addColumn("Procesador");       // 3
+		modeloLaptops.addColumn("RAM");              // 4
+		modeloLaptops.addColumn("Almacenamiento");   // 5
+		modeloLaptops.addColumn("Pantalla");         // 6
+		modeloLaptops.addColumn("Sistema");          // 7
+		modeloLaptops.addColumn("Precio S/.");       // 8
+		modeloLaptops.addColumn("Descuento");        // 9
+		modeloLaptops.addColumn("Precio final S/."); // 10
+		modeloLaptops.addColumn("Stock");            // 11
 
 		modeloVentas = new DefaultTableModel();
-		modeloVentas.addColumn("N° venta");
-		modeloVentas.addColumn("Código");
-		modeloVentas.addColumn("Producto");
-		modeloVentas.addColumn("Cód. cliente");
-		modeloVentas.addColumn("Cliente");
-		modeloVentas.addColumn("DNI / RUC");
-		modeloVentas.addColumn("Cantidad");
-		modeloVentas.addColumn("Precio unit. S/.");
-		modeloVentas.addColumn("Importe total S/.");
-		
+		modeloVentas.addColumn("N° venta");          // 0
+		modeloVentas.addColumn("Código");            // 1
+		modeloVentas.addColumn("Producto");          // 2
+		modeloVentas.addColumn("Cód. cliente");      // 3
+		modeloVentas.addColumn("Cliente");           // 4
+		modeloVentas.addColumn("DNI / RUC");         // 5
+		modeloVentas.addColumn("Cantidad");          // 6
+		modeloVentas.addColumn("Precio unit. S/.");  // 7
+		modeloVentas.addColumn("Importe total S/."); // 8
+
+		// El número de cada columna se usa en getDatoCliente(fila, columna)
 		modeloClientes = new DefaultTableModel();
-		modeloClientes.addColumn("Código");
-		modeloClientes.addColumn("Tipo");
-		modeloClientes.addColumn("Nombre / Razón social");
-		modeloClientes.addColumn("RUC / DNI");
-		modeloClientes.addColumn("Contacto");
-		modeloClientes.addColumn("Teléfono");
-		modeloClientes.addColumn("Correo");
-		modeloClientes.addColumn("Dirección");
+		modeloClientes.addColumn("Código");                // 0
+		modeloClientes.addColumn("Tipo");                  // 1
+		modeloClientes.addColumn("Nombre / Razón social"); // 2
+		modeloClientes.addColumn("RUC / DNI");             // 3
+		modeloClientes.addColumn("Contacto");              // 4
+		modeloClientes.addColumn("Teléfono");              // 5
+		modeloClientes.addColumn("Correo");                // 6
+		modeloClientes.addColumn("Dirección");             // 7
 
 		registrarLaptop("Lenovo", "IdeaPad 3", "Intel Core i5", "8 GB", "512 GB SSD",
 				"15.6\"", "Windows 11", 2199.90, 8);
@@ -67,35 +69,31 @@ public class Tienda {
 		registrarCliente("Empresa", "Soluciones Andinas SAC", "20512345678", "Jorge Salas",
 				"014567890", "compras@solucionesandinas.pe", "Jr. Huallaga 320, Lima");
 	}
+
 	// Calcula el porcentaje de descuento según el precio de la laptop
 	public int calcularDescuento(double precio) {
-
-	    if (precio <= 2000) {
-	        return 10;
-	    }
-	    else if (precio <= 3000) {
-	        return 15;
-	    }
-	    else {
-	        return 20;
-	    }
+		if (precio <= 2000) {
+			return 10;
+		}
+		else if (precio <= 3000) {
+			return 15;
+		}
+		else {
+			return 20;
+		}
 	}
-	//Calcula el precio final de la laptop
+
+	// Calcula el precio final de la laptop
 	// después de aplicar el descuento correspondiente.
-
 	public double calcularPrecioFinal(double precio) {
+		double descuento;
+		double precioFinal;
 
-	    double descuento;
-	    double precioFinal;
-
-	    descuento = calcularDescuento(precio);
-
-	    precioFinal = precio - (precio * descuento / 100);
-
-	    return Math.round(precioFinal * 100) / 100.0;
+		descuento = calcularDescuento(precio);
+		precioFinal = precio - (precio * descuento / 100);
+		return Math.round(precioFinal * 100) / 100.0;
 	}
-	
-	
+
 	public DefaultTableModel getModeloLaptops() {
 		return modeloLaptops;
 	}
@@ -103,81 +101,75 @@ public class Tienda {
 	public DefaultTableModel getModeloVentas() {
 		return modeloVentas;
 	}
-	
+
 	public DefaultTableModel getModeloClientes() {
-	    return modeloClientes;
+		return modeloClientes;
 	}
-	
-	//Clientes: Registra un nuevo cliente y genera su código automáticamente
-	
+
+	// Clientes: Registra un nuevo cliente y genera su código automáticamente
 	public void registrarCliente(String tip, String nom, String doc, String con,
-	        String tel, String cor, String dir) {
-
-	    numeroCliente++;
-	    modeloClientes.addRow(new Object[] {
-	        String.format("C%03d", numeroCliente),
-	        tip, nom, doc, con, tel, cor, dir });
+			String tel, String cor, String dir) {
+		numeroCliente++;
+		modeloClientes.addRow(new Object[] { String.format("C%03d", numeroCliente),
+				tip, nom, doc, con, tel, cor, dir });
 	}
-	
-	//Clientes: Actualiza los datos del cliente sin modificar su código
-	
+
+	// Clientes: Actualiza los datos del cliente sin modificar su código
 	public void actualizarCliente(int fila, String tip, String nom, String doc,
-	        String con, String tel, String cor, String dir) {
-
-	    modeloClientes.setValueAt(tip, fila, 1);
-	    modeloClientes.setValueAt(nom, fila, 2);
-	    modeloClientes.setValueAt(doc, fila, 3);
-	    modeloClientes.setValueAt(con, fila, 4);
-	    modeloClientes.setValueAt(tel, fila, 5);
-	    modeloClientes.setValueAt(cor, fila, 6);
-	    modeloClientes.setValueAt(dir, fila, 7);
-	    
+			String con, String tel, String cor, String dir) {
+		modeloClientes.setValueAt(tip, fila, 1);
+		modeloClientes.setValueAt(nom, fila, 2);
+		modeloClientes.setValueAt(doc, fila, 3);
+		modeloClientes.setValueAt(con, fila, 4);
+		modeloClientes.setValueAt(tel, fila, 5);
+		modeloClientes.setValueAt(cor, fila, 6);
+		modeloClientes.setValueAt(dir, fila, 7);
 	}
-	
+
 	// Clientes: Elimina el cliente seleccionado
 	public void eliminarCliente(int fila) {
-	    modeloClientes.removeRow(fila);
+		modeloClientes.removeRow(fila);
 	}
-	
-	//Clientes: Obtiene datos específico del cliente seleccionado
+
+	// Clientes: Obtiene datos específico del cliente seleccionado
 	public String getDatoCliente(int fila, int columna) {
-	    return modeloClientes.getValueAt(fila, columna).toString();
+		return modeloClientes.getValueAt(fila, columna).toString();
 	}
-	
-	// Clientes: Comprueba si el cliente coincide con el texto de búsqueda
-	public boolean coincideBusquedaCliente(int fila, String busqueda) {
 
-	    busqueda = busqueda.trim().toLowerCase(Locale.ROOT);
-
-	    String codigo = getDatoCliente(fila, 0).toLowerCase(Locale.ROOT);
-	    String nombre = getDatoCliente(fila, 2).toLowerCase(Locale.ROOT);
-	    String documento = getDatoCliente(fila, 3).toLowerCase(Locale.ROOT);
-
-	    return codigo.contains(busqueda)
-	            || nombre.contains(busqueda)
-	            || documento.contains(busqueda);
+	// Clientes: Retorna la fila del primer cliente cuyo código, nombre o DNI/RUC
+	// contiene el texto buscado, o -1 si ninguno coincide
+	public int buscarCliente(String busqueda) {
+		busqueda = busqueda.toLowerCase();
+		for (int i = 0; i < modeloClientes.getRowCount(); i++) {
+			if (getDatoCliente(i, 0).toLowerCase().contains(busqueda)
+					|| getDatoCliente(i, 2).toLowerCase().contains(busqueda)
+					|| getDatoCliente(i, 3).toLowerCase().contains(busqueda)) {
+				return i;
+			}
+		}
+		return -1;
 	}
 
 	// Clientes: Comprueba si el DNI/RUC ya está registrado en otro cliente.
 	// filaExcluida es la fila que se está actualizando (-1 al registrar).
 	public boolean existeDocumentoCliente(String documento, int filaExcluida) {
-	    for (int i = 0; i < modeloClientes.getRowCount(); i++) {
-	        if (i != filaExcluida && getDatoCliente(i, 3).equals(documento.trim())) {
-	            return true;
-	        }
-	    }
-	    return false;
+		for (int i = 0; i < modeloClientes.getRowCount(); i++) {
+			if (i != filaExcluida && getDatoCliente(i, 3).equals(documento)) {
+				return true;
+			}
+		}
+		return false;
 	}
-	
-	//Laptop: Registro
 
+	// Laptop: Registro
 	public void registrarLaptop(String mar, String mod, String pro, String ram, String alm,
 			String pan, String sis, double pre, int sto) {
 		numeroLaptop++;
 		modeloLaptops.addRow(new Object[] { String.format("L%03d", numeroLaptop),
-				mar, mod, pro, ram, alm, pan, sis, formatear(pre), calcularDescuento(pre) + "%", formatear(calcularPrecioFinal(pre)), sto });
+				mar, mod, pro, ram, alm, pan, sis, formatear(pre), calcularDescuento(pre) + "%",
+				formatear(calcularPrecioFinal(pre)), sto });
 	}
-	
+
 	// El código no cambia al actualizar
 	public void actualizarLaptop(int fila, String mar, String mod, String pro, String ram,
 			String alm, String pan, String sis, double pre, int sto) {
@@ -203,6 +195,8 @@ public class Tienda {
 		return modeloLaptops.getValueAt(fila, columna).toString();
 	}
 
+	// El precio se guarda como texto con punto decimal (ver formatear),
+	// por eso se puede volver a convertir a número con parseDouble
 	public double getPrecio(int fila) {
 		return Double.parseDouble(getDatoLaptop(fila, 8));
 	}
@@ -213,6 +207,19 @@ public class Tienda {
 
 	public double calcularImporte(int can, double pre) {
 		return can * pre;
+	}
+
+	// Laptop: Retorna un texto con una línea por cada laptop con stock cuyo
+	// precio está entre minimo y maximo, o un texto vacío si no hay ninguna
+	public String buscarPorPrecio(double minimo, double maximo) {
+		String lista = "";
+		for (int i = 0; i < modeloLaptops.getRowCount(); i++) {
+			if (getPrecio(i) >= minimo && getPrecio(i) <= maximo && getStock(i) > 0) {
+				lista = lista + getDatoLaptop(i, 0) + " - " + getDatoLaptop(i, 1) + " "
+						+ getDatoLaptop(i, 2) + " (S/. " + getDatoLaptop(i, 8) + ")\n";
+			}
+		}
+		return lista;
 	}
 
 	// Clientes: Texto con el que se muestra el cliente en la ventana de ventas
@@ -256,19 +263,6 @@ public class Tienda {
 			}
 		}
 		return -1;
-	}
-	// Indica si la laptop de la fila coincide con el código y, si se filtra por
-	// precio, si está dentro del presupuesto y tiene stock disponible
-	public boolean coincideBusqueda(int fila, String codigo, double minimo, double maximo,
-			boolean filtrarPrecio) {
-		boolean coincideCodigo, coincidePrecio;
-		double precio;
-
-		coincideCodigo = codigo.isEmpty() || getDatoLaptop(fila, 0).equalsIgnoreCase(codigo);
-		precio = getPrecio(fila);
-		coincidePrecio = !filtrarPrecio
-				|| (precio >= minimo && precio <= maximo && getStock(fila) > 0);
-		return coincideCodigo && coincidePrecio;
 	}
 
 	// Locale.US asegura el punto decimal en cualquier computadora

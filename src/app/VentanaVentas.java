@@ -17,8 +17,6 @@ import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
 
 public class VentanaVentas extends JDialog implements ActionListener {
-	private static final long serialVersionUID = 1L;
-
 	private JLabel lblTitulo;
 	private JLabel lblLogo;
 	private JPanel pnlLinea;
@@ -120,7 +118,6 @@ public class VentanaVentas extends JDialog implements ActionListener {
 		txtCantidad = new JTextField();
 		txtCantidad.setBounds(656, 254, 60, 25);
 		getContentPane().add(txtCantidad);
-		txtCantidad.setColumns(10);
 
 		btnVender = new JButton("Vender");
 		btnVender.setIcon(new ImageIcon("src/imagenes/vender.png"));
@@ -166,7 +163,6 @@ public class VentanaVentas extends JDialog implements ActionListener {
 		txtBuscar = new JTextField();
 		txtBuscar.setBounds(85, 518, 100, 25);
 		getContentPane().add(txtBuscar);
-		txtBuscar.setColumns(10);
 
 		btnConsultar = new JButton("Consultar");
 		btnConsultar.setIcon(new ImageIcon("src/imagenes/buscar.png"));
