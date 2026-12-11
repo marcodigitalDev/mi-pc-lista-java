@@ -14,8 +14,6 @@ import javax.swing.SwingConstants;
 import javax.swing.UIManager;
 
 public class MenuPrincipal extends JFrame implements ActionListener {
-	private static final long serialVersionUID = 1L;
-
 	private JLabel lblLogo;
 	private JPanel pnlLinea;
 	private JLabel lblTitulo;

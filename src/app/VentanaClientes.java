@@ -19,8 +19,6 @@ import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 
 public class VentanaClientes extends JDialog implements ActionListener, ListSelectionListener {
-	private static final long serialVersionUID = 1L;
-
 	private JLabel lblTitulo;
 	private JLabel lblLogo;
 	private JPanel pnlLinea;
@@ -84,7 +82,6 @@ public class VentanaClientes extends JDialog implements ActionListener, ListSele
 		txtBuscar = new JTextField();
 		txtBuscar.setBounds(185, 70, 380, 25);
 		getContentPane().add(txtBuscar);
-		txtBuscar.setColumns(10);
 
 		btnConsultar = new JButton("Consultar");
 		btnConsultar.setIcon(new ImageIcon("src/imagenes/buscar.png"));
@@ -133,7 +130,6 @@ public class VentanaClientes extends JDialog implements ActionListener, ListSele
 		txtNombre = new JTextField();
 		txtNombre.setBounds(440, 374, 160, 25);
 		getContentPane().add(txtNombre);
-		txtNombre.setColumns(10);
 
 		lblDocumento = new JLabel("DNI / RUC");
 		lblDocumento.setBounds(625, 378, 120, 16);
@@ -142,7 +138,6 @@ public class VentanaClientes extends JDialog implements ActionListener, ListSele
 		txtDocumento = new JTextField();
 		txtDocumento.setBounds(745, 374, 160, 25);
 		getContentPane().add(txtDocumento);
-		txtDocumento.setColumns(10);
 
 		lblContacto = new JLabel("Contacto");
 		lblContacto.setBounds(15, 416, 120, 16);
@@ -151,7 +146,6 @@ public class VentanaClientes extends JDialog implements ActionListener, ListSele
 		txtContacto = new JTextField();
 		txtContacto.setBounds(135, 412, 160, 25);
 		getContentPane().add(txtContacto);
-		txtContacto.setColumns(10);
 
 		lblTelefono = new JLabel("Teléfono");
 		lblTelefono.setBounds(320, 416, 120, 16);
@@ -160,7 +154,6 @@ public class VentanaClientes extends JDialog implements ActionListener, ListSele
 		txtTelefono = new JTextField();
 		txtTelefono.setBounds(440, 412, 160, 25);
 		getContentPane().add(txtTelefono);
-		txtTelefono.setColumns(10);
 
 		lblCorreo = new JLabel("Correo");
 		lblCorreo.setBounds(625, 416, 120, 16);
@@ -169,7 +162,6 @@ public class VentanaClientes extends JDialog implements ActionListener, ListSele
 		txtCorreo = new JTextField();
 		txtCorreo.setBounds(745, 412, 160, 25);
 		getContentPane().add(txtCorreo);
-		txtCorreo.setColumns(10);
 
 		lblDireccion = new JLabel("Dirección");
 		lblDireccion.setBounds(15, 454, 120, 16);
@@ -178,7 +170,6 @@ public class VentanaClientes extends JDialog implements ActionListener, ListSele
 		txtDireccion = new JTextField();
 		txtDireccion.setBounds(135, 450, 465, 25);
 		getContentPane().add(txtDireccion);
-		txtDireccion.setColumns(10);
 
 		btnNuevo = new JButton("Nuevo");
 		btnNuevo.setIcon(new ImageIcon("src/imagenes/nuevo.png"));

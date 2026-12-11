@@ -18,8 +18,6 @@ import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 
 public class VentanaProductos extends JDialog implements ActionListener, ListSelectionListener {
-	private static final long serialVersionUID = 1L;
-
 	private JLabel lblTitulo;
 	private JLabel lblLogo;
 	private JPanel pnlLinea;
@@ -91,7 +89,6 @@ public class VentanaProductos extends JDialog implements ActionListener, ListSel
 		txtBuscar = new JTextField();
 		txtBuscar.setBounds(75, 70, 100, 25);
 		getContentPane().add(txtBuscar);
-		txtBuscar.setColumns(10);
 
 		// Busqueda por rango de precios
 		lblPrecioMinimo = new JLabel("Precio mínimo:");
@@ -153,7 +150,6 @@ public class VentanaProductos extends JDialog implements ActionListener, ListSel
 		txtMarca = new JTextField();
 		txtMarca.setBounds(135, 374, 160, 25);
 		getContentPane().add(txtMarca);
-		txtMarca.setColumns(10);
 
 		lblModelo = new JLabel("Modelo");
 		lblModelo.setBounds(320, 378, 120, 16);
@@ -162,7 +158,6 @@ public class VentanaProductos extends JDialog implements ActionListener, ListSel
 		txtModelo = new JTextField();
 		txtModelo.setBounds(440, 374, 160, 25);
 		getContentPane().add(txtModelo);
-		txtModelo.setColumns(10);
 
 		lblProcesador = new JLabel("Procesador");
 		lblProcesador.setBounds(625, 378, 120, 16);
@@ -171,7 +166,6 @@ public class VentanaProductos extends JDialog implements ActionListener, ListSel
 		txtProcesador = new JTextField();
 		txtProcesador.setBounds(745, 374, 160, 25);
 		getContentPane().add(txtProcesador);
-		txtProcesador.setColumns(10);
 
 		lblRam = new JLabel("Memoria RAM");
 		lblRam.setBounds(15, 416, 120, 16);
@@ -180,7 +174,6 @@ public class VentanaProductos extends JDialog implements ActionListener, ListSel
 		txtRam = new JTextField();
 		txtRam.setBounds(135, 412, 160, 25);
 		getContentPane().add(txtRam);
-		txtRam.setColumns(10);
 
 		lblAlmacenamiento = new JLabel("Almacenamiento");
 		lblAlmacenamiento.setBounds(320, 416, 120, 16);
@@ -189,7 +182,6 @@ public class VentanaProductos extends JDialog implements ActionListener, ListSel
 		txtAlmacenamiento = new JTextField();
 		txtAlmacenamiento.setBounds(440, 412, 160, 25);
 		getContentPane().add(txtAlmacenamiento);
-		txtAlmacenamiento.setColumns(10);
 
 		lblPantalla = new JLabel("Pantalla");
 		lblPantalla.setBounds(625, 416, 120, 16);
@@ -198,7 +190,6 @@ public class VentanaProductos extends JDialog implements ActionListener, ListSel
 		txtPantalla = new JTextField();
 		txtPantalla.setBounds(745, 412, 160, 25);
 		getContentPane().add(txtPantalla);
-		txtPantalla.setColumns(10);
 
 		lblSistema = new JLabel("Sistema operativo");
 		lblSistema.setBounds(15, 454, 120, 16);
@@ -207,7 +198,6 @@ public class VentanaProductos extends JDialog implements ActionListener, ListSel
 		txtSistema = new JTextField();
 		txtSistema.setBounds(135, 450, 160, 25);
 		getContentPane().add(txtSistema);
-		txtSistema.setColumns(10);
 
 		lblPrecio = new JLabel("Precio (S/.)");
 		lblPrecio.setBounds(320, 454, 120, 16);
@@ -216,7 +206,6 @@ public class VentanaProductos extends JDialog implements ActionListener, ListSel
 		txtPrecio = new JTextField();
 		txtPrecio.setBounds(440, 450, 160, 25);
 		getContentPane().add(txtPrecio);
-		txtPrecio.setColumns(10);
 
 		lblStock = new JLabel("Stock");
 		lblStock.setBounds(625, 454, 120, 16);
@@ -225,7 +214,6 @@ public class VentanaProductos extends JDialog implements ActionListener, ListSel
 		txtStock = new JTextField();
 		txtStock.setBounds(745, 450, 160, 25);
 		getContentPane().add(txtStock);
-		txtStock.setColumns(10);
 
 		btnNuevo = new JButton("Nuevo");
 		btnNuevo.setIcon(new ImageIcon("src/imagenes/nuevo.png"));
