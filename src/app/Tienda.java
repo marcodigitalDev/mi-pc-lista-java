@@ -63,9 +63,9 @@ public class Tienda {
 				"14\"", "Windows 11 Pro", 3299.00, 4);
 
 		registrarCliente("Persona natural", "Rosa Quispe Mamani", "45678912", "",
-				"987654321", "rquispe@correo.pe", "Av. Arequipa 1450, Lima");
+				"987654321", "rquispe@gmail.com", "Av. Arequipa 1450, Lima");
 		registrarCliente("Empresa", "Soluciones Andinas SAC", "20512345678", "Jorge Salas",
-				"014567890", "compras@solandinas.pe", "Jr. Huallaga 320, Lima");
+				"014567890", "compras@solucionesandinas.pe", "Jr. Huallaga 320, Lima");
 	}
 	// Calcula el porcentaje de descuento según el precio de la laptop
 	public int calcularDescuento(double precio) {
